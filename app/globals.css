@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+:root {
+  /* Light Theme */
+  --bg-color: #f3f4f6;
+  --card-bg-color: #ffffff;
+  --accent-color: #f4c430;
+  --correct-color: #16a34a; /* Darker green for readability on light BG */
+  --wrong-color: #dc2626; /* Darker red for readability on light BG */
+  --inactive-color: #9ca3af;
+  --text-main: #1f2937;
+  --border-color: #e5e7eb;
+}
+
+.dark {
+  /* Dark Theme (Monkeytype-inspired) */
+  --bg-color: #1e1f22;
+  --card-bg-color: #2b2d31;
+  --accent-color: #f4c430;
+  --correct-color: #4ade80;
+  --wrong-color: #ef4444;
+  --inactive-color: #6b7280;
+  --text-main: #f3f4f6;
+  --border-color: #3f4248;
+}
+
+@theme {
+  --color-theme-bg: var(--bg-color);
+  --color-theme-card: var(--card-bg-color);
+  --color-theme-accent: var(--accent-color);
+  --color-theme-correct: var(--correct-color);
+  --color-theme-wrong: var(--wrong-color);
+  --color-theme-inactive: var(--inactive-color);
+  --color-theme-text: var(--text-main);
+  --color-theme-border: var(--border-color);
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Caret blinking keyframe */
+@keyframes caretBlink {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+.animate-caret-blink {
+  animation: caretBlink 1s infinite;
+}
+
+/* Custom scrollbar for cards and forms */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--inactive-color);
+}
